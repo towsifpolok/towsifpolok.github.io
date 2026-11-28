@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Towsif Polok | IT & Cybersecurity Portfolio</title>
+  <meta name="description" content="Portfolio of Towsif Polok, IT and cybersecurity student at George Mason University. Home labs, security projects, web work, and research.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="#top"><span class="prompt">~/</span>towsifpolok</a>
+    <nav>
+      <a href="#projects">Projects</a>
+      <a href="#research">Research</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero">
+      <p class="kicker">IT &amp; Cybersecurity &middot; George Mason University</p>
+      <h1>Towsif Polok</h1>
+      <p class="lede">
+        I'm an IT student concentrating in cybersecurity. I build home labs, break and rebuild networks, and write about
+        the tech I study. This page tracks what I've finished and what I'm working on right now.
+      </p>
+      <div class="hero-meta">
+        <span class="badge cert">CompTIA Network+</span>
+        <span class="badge cert">CompTIA Security+</span>
+        <span class="badge">B.S. IT, Cybersecurity &middot; May 2028</span>
+      </div>
+      <p class="seeking">
+        <span class="dot"></span> Looking for Summer 2027 internships: SOC / security analyst, IT support, network engineering
+      </p>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="section-head">
+        <h2><span class="num">01</span> Projects &amp; Labs</h2>
+        <p>Hands-on work. Status tags show what's finished and what I'm still building.</p>
+      </div>
+
+      <div class="grid">
+
+        <article class="card">
+          <div class="card-top">
+            <span class="status building">In progress</span>
+            <span class="area">Identity &middot; Windows</span>
+          </div>
+          <h3>Active Directory Home Lab</h3>
+          <p>
+            Building an enterprise-style Active Directory environment on Windows Server 2022 with a Windows 10 client
+            joined to the domain. I'm currently hardening it further and adding more of the setup you'd see in a
+            real organization.
+          </p>
+          <ul class="tags">
+            <li>Windows Server 2022</li><li>Active Directory</li><li>Windows 10</li><li>Virtualization</li>
+          </ul>
+          <div class="links">
+            <a href="https://github.com/towsifpolok/home_lab_active_directory" target="_blank" rel="noopener">GitHub repo &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="status building">Rebuilding</span>
+            <span class="area">Network Security</span>
+          </div>
+          <h3>pfSense Firewall Lab</h3>
+          <p>
+            A virtual network with pfSense as the firewall and router in front of Kali Linux and Windows VMs. I've
+            used it for traffic analysis and scanning labs, and I'm now rebuilding it from scratch to add more
+            features and segmentation.
+          </p>
+          <ul class="tags">
+            <li>pfSense</li><li>Kali Linux</li><li>Wireshark</li><li>Nmap</li>
+          </ul>
+          <div class="links">
+            <span class="soon">Write-up coming soon</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="status building">In development</span>
+            <span class="area">Cloud &middot; SOC</span>
+          </div>
+          <h3>SentinelAI</h3>
+          <p>
+            An AI-powered security log analyzer, basically a simplified SIEM. It takes in logs, flags suspicious
+            activity, and uses Gemini to explain findings in plain language. Built in phases on Google Cloud.
+          </p>
+          <ul class="tags">
+            <li>Python</li><li>FastAPI</li><li>Google Cloud</li><li>Gemini</li>
+          </ul>
+          <div class="links">
+            <span class="soon">Repo coming soon</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="status done">Completed</span>
+            <span class="area">Web &middot; Multimedia</span>
+          </div>
+          <h3>Apex Auto Sales Website</h3>
+          <p>
+            An 8-page website for a fictional car dealership, built in Dreamweaver and hosted on the GMU Mason server
+            over VPN and FTP. It meets accessibility and validation requirements. I also made a 20-second animated
+            commercial for the brand in Adobe Animate (HTML5 Canvas + JavaScript).
+          </p>
+          <ul class="tags">
+            <li>HTML/CSS</li><li>Dreamweaver</li><li>Adobe Animate</li><li>JavaScript</li>
+          </ul>
+          <div class="links">
+            <a href="https://mason.gmu.edu/~tpolok/Apex_Site/" target="_blank" rel="noopener">Live site &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="status done">Completed</span>
+            <span class="area">Programming</span>
+          </div>
+          <h3>AI-Assisted Programming Workshop</h3>
+          <p>
+            We learned Linux commands with AI as an assistant, then built our own versions in Node.js. AI helped us
+            work through edge cases and understand what each command does.
+          </p>
+          <ul class="tags">
+            <li>Node.js</li><li>Linux</li><li>JavaScript</li>
+          </ul>
+          <div class="links">
+            <a href="https://github.com/towsifpolok/AIWorkshop" target="_blank" rel="noopener">GitHub repo &rarr;</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- RESEARCH -->
+    <section id="research">
+      <div class="section-head">
+        <h2><span class="num">02</span> Research &amp; Presentations</h2>
+        <p>Papers and talks from my coursework at GMU.</p>
+      </div>
+
+      <ul class="papers">
+        <li>
+          <div class="paper-main">
+            <h3>Risks of Augmented Reality Technology</h3>
+            <p>Group research paper on AR privacy, cybersecurity, and immersive rights across consumer, healthcare, and education use. I wrote the introduction and lead the cybersecurity analysis.</p>
+          </div>
+          <div class="paper-meta"><span class="status building">In progress</span><span>IT 304</span></div>
+        </li>
+        <li>
+          <div class="paper-main">
+            <h3>E-Government: What's in the News?</h3>
+            <p>Research paper on current developments in digital government.</p>
+          </div>
+          <div class="paper-meta"><span class="status building">In progress</span><span>IT in the Global Economy</span></div>
+        </li>
+        <li>
+          <div class="paper-main">
+            <h3>Next-Generation Access (NGA) Networks</h3>
+            <p>Group research paper on NGA connectivity and digital development.</p>
+          </div>
+          <div class="paper-meta"><span class="status building">In progress</span><span>Group paper</span></div>
+        </li>
+        <li>
+          <div class="paper-main">
+            <h3>Choosing a Laptop for Cybersecurity Students: A Trade Study</h3>
+            <p>Compared four laptops against virtualization and security needs, drawing on NIST SP 800-125A and SP 800-53, with an annotated bibliography.</p>
+          </div>
+          <div class="paper-meta"><span class="status done">Completed</span><span>IT 342</span></div>
+        </li>
+        <li>
+          <div class="paper-main">
+            <h3>Transmission Control Protocol (TCP)</h3>
+            <p>Group paper on how TCP works and how it developed, using RFC 793, RFC 9293, and Kurose &amp; Ross.</p>
+          </div>
+          <div class="paper-meta"><span class="status done">Completed</span><span>IT 300</span></div>
+        </li>
+        <li>
+          <div class="paper-main">
+            <h3>Strategizing Project Management: Pegaso Peru</h3>
+            <p>Team case analysis paper and presentation.</p>
+          </div>
+          <div class="paper-meta"><span class="status">Paper + slides</span><span>IT 343</span></div>
+        </li>
+        <li>
+          <div class="paper-main">
+            <h3>PM Tools Evaluation: Smartsheet vs. Asana</h3>
+            <p>Rebuilt an MS Project plan in two tools and compared how they handle it.</p>
+          </div>
+          <div class="paper-meta"><span class="status">Individual</span><span>IT 343</span></div>
+        </li>
+        <li>
+          <div class="paper-main">
+            <h3>Cybersecurity Company Profile</h3>
+            <p>Group presentation. I covered the company's work environment and hybrid work model.</p>
+          </div>
+          <div class="paper-meta"><span class="status">Presentation</span><span>Group</span></div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="section-head">
+        <h2><span class="num">03</span> Skills &amp; Tools</h2>
+      </div>
+      <div class="skills">
+        <div class="skill-group">
+          <h3>Networking</h3>
+          <p>TCP/IP, subnetting, switching, routing, Ethernet, WLAN, ports &amp; protocols, pfSense</p>
+        </div>
+        <div class="skill-group">
+          <h3>Security</h3>
+          <p>Wireshark, Nmap, Metasploit, Burp Suite, Kali Linux, IDS/IPS, VPNs, incident response basics</p>
+        </div>
+        <div class="skill-group">
+          <h3>Systems</h3>
+          <p>Windows Server, Active Directory, Windows 10/11, Linux, virtualization</p>
+        </div>
+        <div class="skill-group">
+          <h3>Development &amp; Cloud</h3>
+          <p>JavaScript, Node.js, Python, FastAPI, Java, Google Cloud, Gemini API</p>
+        </div>
+        <div class="skill-group">
+          <h3>Web &amp; Multimedia</h3>
+          <p>HTML/CSS, Dreamweaver, Adobe Animate, Photoshop</p>
+        </div>
+        <div class="skill-group">
+          <h3>Project Management</h3>
+          <p>Agile/Scrum, MS Project, Smartsheet, Asana</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact">
+      <h2><span class="num">04</span> Get in touch</h2>
+      <p>Open to internships and entry-level IT and security roles. The best way to reach me is below.</p>
+      <div class="contact-links">
+        <a class="btn" href="https://github.com/towsifpolok" target="_blank" rel="noopener">GitHub</a>
+        <!-- Add when ready:
+        <a class="btn" href="https://www.linkedin.com/in/YOUR-HANDLE" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="mailto:YOUR-EMAIL">Email</a>
+        <a class="btn" href="resume.pdf" target="_blank">Resume (PDF)</a>
+        -->
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Towsif Polok &middot; Hosted on GitHub Pages</p>
+  </footer>
+
+</body>
+</html>
