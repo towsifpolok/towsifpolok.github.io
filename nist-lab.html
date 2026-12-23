@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NIST SP 800-53 Lab Assessment | Towsif Polok</title>
-  <meta name="description" content="Case study: assessing a self-built home lab (pfSense, Active Directory, Windows 10, Kali) against 12 rows of NIST SP 800-53 controls with SP 800-53A methods, CSF 2.0 mapping and a risk register.">
+  <meta name="description" content="Case study: assessing a self-built home lab (pfSense, Active Directory, Windows 10, Kali) against 13 NIST SP 800-53 controls in 12 assessment areas with SP 800-53A methods, CSF 2.0 mapping and a risk register.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -30,7 +30,7 @@
         <p class="kicker">Case study &middot; GRC &middot; December 2026</p>
         <h1>NIST SP 800-53 Home Lab Assessment</h1>
         <p class="lede">
-          I assessed my own home lab against 12 rows of NIST SP 800-53 Rev. 5 controls (13 controls, since AU-2 and AU-6
+          I assessed my own home lab against 13 NIST SP 800-53 Rev. 5 controls in 12 assessment areas (AU-2 and AU-6
           share a row). I tested each control hands-on, collected evidence, rated the risk of every gap and wrote a fix
           with a target date.
         </p>
@@ -73,7 +73,7 @@
         <p>Most controls were in place with gaps, which is what a first assessment of a new lab should show.</p>
       </div>
       <div class="stats">
-        <div><strong>12</strong><span>control rows tested</span></div>
+        <div><strong>12</strong><span>assessment areas tested</span></div>
         <div><strong>2</strong><span>effective (AC-7, SI-3)</span></div>
         <div><strong>9</strong><span>partially effective</span></div>
         <div><strong>1</strong><span>not effective (SI-2)</span></div>
@@ -105,7 +105,7 @@
         <p>Each control follows the NIST SP 800-53A methods: examine (settings, policies and logs) and test (make it happen and check the result).</p>
       </div>
       <ol class="steps">
-        <li><b>Pick controls</b><span>12 rows across 8 families that fit a small Windows and pfSense network</span></li>
+        <li><b>Pick controls</b><span>13 controls in 12 areas across 8 families that fit a small Windows and pfSense network</span></li>
         <li><b>Build</b><span>Stood up Active Directory and group policies so there was something real to test</span></li>
         <li><b>Examine &amp; test</b><span>Checked each setting, then made it happen, like a lockout or an EICAR detection</span></li>
         <li><b>Evidence</b><span>Screenshots and scan output named after each control</span></li>
@@ -255,7 +255,7 @@
           <p class="fix"><b>Fix:</b> Scan every VM monthly and add credentialed scanning, for example OpenVAS.</p>
         </article>
         <article class="card">
-          <div class="card-top"><span class="status done">Fixed</span><span class="area">CM-7</span></div>
+          <div class="card-top"><span class="status building">Partially fixed</span><span class="area">CM-7</span></div>
           <h3>pfSense admin on plain HTTP</h3>
           <p>My first scan showed the admin page on port 80. I moved it to HTTPS and a rescan confirmed port 80 closed.</p>
           <p class="fix"><b>Fix:</b> Still open: limit WinRM on DC01 to my admin machine and write an allowed-services list per VM.</p>
