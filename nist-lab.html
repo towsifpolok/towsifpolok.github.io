@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NIST SP 800-53 Lab Assessment | Towsif Polok</title>
+  <meta name="description" content="Case study: assessing a self-built home lab (pfSense, Active Directory, Windows 10, Kali) against 12 rows of NIST SP 800-53 controls with SP 800-53A methods, CSF 2.0 mapping and a risk register.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="prompt">~/</span>towsifpolok</a>
+    <nav>
+      <a href="#results">Results</a>
+      <a href="#controls">Controls</a>
+      <a href="#findings">Findings</a>
+      <a href="#evidence">Evidence</a>
+      <a href="index.html">Home</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <section class="hero cs-hero">
+      <div class="hero-text">
+        <p class="kicker">Case study &middot; GRC &middot; December 2026</p>
+        <h1>NIST SP 800-53 Home Lab Assessment</h1>
+        <p class="lede">
+          I assessed my own home lab against 12 rows of NIST SP 800-53 Rev. 5 controls (13 controls, since AU-2 and AU-6
+          share a row). I tested each control hands-on, collected evidence, rated the risk of every gap and wrote a fix
+          with a target date.
+        </p>
+        <dl class="facts">
+          <div><dt>Scope</dt><dd>pfSense, Windows Server 2022 DC, Windows 10, Kali Linux</dd></div>
+          <div><dt>Framework</dt><dd>SP 800-53 Rev. 5, SP 800-53A, CSF 2.0</dd></div>
+          <div><dt>Testing</dt><dd>December 15 to 21, 2026</dd></div>
+          <div><dt>Tools</dt><dd>PowerShell, Group Policy, Nmap, Defender, VirtualBox</dd></div>
+        </dl>
+      </div>
+      <figure class="lab-visual">
+        <div class="bar"><i></i><i></i><i></i> nistlab.local <b>assessment scope</b></div>
+        <svg viewBox="0 0 520 380" role="img" aria-labelledby="labsvg-title">
+          <title id="labsvg-title">Home lab network: the internet reaches pfSense, which blocks inbound traffic and serves an internal network with a domain controller, a Windows 10 client and a Kali Linux assessment machine.</title>
+          <rect class="zone" x="12" y="176" width="496" height="170" rx="12"/>
+          <text class="zone-label" x="26" y="196">labnet · internal network</text>
+          <path class="net" d="M260 52 V96"/>
+          <path class="net" d="M260 148 V214"/>
+          <path class="net" d="M100 214 H420"/>
+          <path class="net" d="M100 214 V246 M260 214 V246 M420 214 V246"/>
+          <path class="flow deny" d="M260 52 V84"/>
+          <path class="blockx" d="M252 78 L268 92 M268 78 L252 92"/>
+          <path class="flow" d="M260 148 V214 H100 V246"/>
+          <path class="flow" d="M100 246 V214 H260 V246"/>
+          <path class="flow scan" d="M420 246 V214 H260 V246"/>
+          <g class="node"><rect x="200" y="8" width="120" height="44"/><text x="260" y="29" text-anchor="middle">Internet</text><text class="sub" x="260" y="44" text-anchor="middle">WAN</text></g>
+          <g class="node fw"><rect x="180" y="96" width="160" height="52"/><text x="260" y="119" text-anchor="middle">pfSense</text><text class="sub" x="260" y="136" text-anchor="middle">firewall · router · DHCP</text></g>
+          <g class="node"><rect x="26" y="246" width="148" height="62"/><text x="100" y="272" text-anchor="middle">DC01</text><text class="sub" x="100" y="290" text-anchor="middle">Server 2022 · AD DS</text></g>
+          <g class="node"><rect x="186" y="246" width="148" height="62"/><text x="260" y="272" text-anchor="middle">Windows 10</text><text class="sub" x="260" y="290" text-anchor="middle">domain-joined client</text></g>
+          <g class="node kali"><rect x="346" y="246" width="148" height="62"/><text x="420" y="272" text-anchor="middle">Kali Linux</text><text class="sub" x="420" y="290" text-anchor="middle">assessor · Nmap scans</text></g>
+          <text class="zone-label" x="26" y="334" style="fill:var(--muted)">green: allowed traffic · amber: scans · red: blocked inbound</text>
+        </svg>
+        <figcaption>VirtualBox on one laptop, on an isolated internal network. Kali runs the scans.</figcaption>
+      </figure>
+    </section>
+
+    <section id="results">
+      <div class="section-head">
+        <h2><span class="num">01</span> Results at a glance</h2>
+        <p>Most controls were in place with gaps, which is what a first assessment of a new lab should show.</p>
+      </div>
+      <div class="stats">
+        <div><strong>12</strong><span>control rows tested</span></div>
+        <div><strong>2</strong><span>effective (AC-7, SI-3)</span></div>
+        <div><strong>9</strong><span>partially effective</span></div>
+        <div><strong>1</strong><span>not effective (SI-2)</span></div>
+      </div>
+      <div class="riskbar" aria-label="Risk ratings: 1 high, 6 medium, 5 low">
+        <span class="r-high" style="width:8.34%">1 High</span>
+        <span class="r-med" style="width:50%">6 Medium</span>
+        <span class="r-low" style="width:41.66%">5 Low</span>
+      </div>
+      <p class="note">Risk score = likelihood (1 to 5) &times; impact (1 to 5). High is 15 to 25, Medium 8 to 14, Low 1 to 7.</p>
+    </section>
+
+    <section id="lab">
+      <div class="section-head">
+        <h2><span class="num">02</span> The lab</h2>
+        <p>Built in VirtualBox on my laptop, on an isolated internal network.</p>
+      </div>
+      <div class="skills">
+        <div class="skill-group"><h3>pfSense</h3><p>Firewall separating the lab network from the internet. WAN blocks inbound by default.</p></div>
+        <div class="skill-group"><h3>DC01 &middot; Server 2022</h3><p>Domain controller for nistlab.local with Lab OUs, test accounts and group policies.</p></div>
+        <div class="skill-group"><h3>Windows 10</h3><p>Domain-joined client for testing lockout, UAC, audit policy and Defender.</p></div>
+        <div class="skill-group"><h3>Kali Linux</h3><p>Scanning and testing box for Nmap and vulnerability scans.</p></div>
+      </div>
+    </section>
+
+    <section id="method">
+      <div class="section-head">
+        <h2><span class="num">03</span> How I assessed it</h2>
+        <p>Each control follows the NIST SP 800-53A methods: examine (settings, policies and logs) and test (make it happen and check the result).</p>
+      </div>
+      <ol class="steps">
+        <li><b>Pick controls</b><span>12 rows across 8 families that fit a small Windows and pfSense network</span></li>
+        <li><b>Build</b><span>Stood up Active Directory and group policies so there was something real to test</span></li>
+        <li><b>Examine &amp; test</b><span>Checked each setting, then made it happen, like a lockout or an EICAR detection</span></li>
+        <li><b>Evidence</b><span>Screenshots and scan output named after each control</span></li>
+        <li><b>Score</b><span>Likelihood &times; impact for every gap</span></li>
+        <li><b>Fix</b><span>Remediation for every gap, planned by January 5, 2027</span></li>
+      </ol>
+    </section>
+
+    <section id="controls">
+      <div class="section-head">
+        <h2><span class="num">04</span> Controls tested</h2>
+        <p>One row per control from my matrix.</p>
+      </div>
+      <div class="scroll">
+        <table class="matrix">
+          <thead><tr><th>Control</th><th>CSF 2.0</th><th>What I tested</th><th>Result</th><th>Risk</th></tr></thead>
+          <tbody>
+          <tr>
+            <td><b>AC-2</b><br><span class="muted">Account Management</span></td>
+            <td>Protect</td>
+            <td>Created jdoe (standard), adm-towsif (admin) and tempuser (disabled) with PowerShell, confirmed each with Get-ADUser, and confirmed tempuser is blocked at sign-in.</td>
+            <td><span class="status building">Partially Effective</span></td>
+            <td><span class="risk rm">Medium (8)</span></td>
+          </tr>
+          <tr>
+            <td><b>AC-6</b><br><span class="muted">Least Privilege</span></td>
+            <td>Protect</td>
+            <td>Signed in as jdoe and tried to run PowerShell as administrator. UAC blocked it and asked for admin credentials. Domain Admins has only two members.</td>
+            <td><span class="status building">Partially Effective</span></td>
+            <td><span class="risk rl">Low (6)</span></td>
+          </tr>
+          <tr>
+            <td><b>AC-7</b><br><span class="muted">Unsuccessful Logon Attempts</span></td>
+            <td>Protect</td>
+            <td>Entered wrong passwords for jdoe until the account locked after five tries, and found event 4740 in DC01's Security log.</td>
+            <td><span class="status done">Effective</span></td>
+            <td><span class="risk rl">Low (3)</span></td>
+          </tr>
+          <tr>
+            <td><b>IA-5</b><br><span class="muted">Authenticator Management</span></td>
+            <td>Protect</td>
+            <td>Set the domain password policy (12 characters, complexity, 24 remembered, 90-day max) and confirmed it with Get-ADDefaultDomainPasswordPolicy.</td>
+            <td><span class="status building">Partially Effective</span></td>
+            <td><span class="risk rm">Medium (8)</span></td>
+          </tr>
+          <tr>
+            <td><b>AU-2 / AU-6</b><br><span class="muted">Event Logging &amp; Audit Review</span></td>
+            <td>Protect / Detect</td>
+            <td>Linked a Lab Audit Policy GPO, confirmed it on Win10 with auditpol, traced the lockout to event 4740, and checked the pfSense firewall log.</td>
+            <td><span class="status building">Partially Effective</span></td>
+            <td><span class="risk rm">Medium (9)</span></td>
+          </tr>
+          <tr>
+            <td><b>CM-2</b><br><span class="muted">Baseline Configuration</span></td>
+            <td>Protect</td>
+            <td>Saved a DC01 baseline with PowerShell, installed Telnet Client as a test change, and caught it with Compare-Object.</td>
+            <td><span class="status building">Partially Effective</span></td>
+            <td><span class="risk rl">Low (6)</span></td>
+          </tr>
+          <tr>
+            <td><b>CM-7</b><br><span class="muted">Least Functionality</span></td>
+            <td>Protect</td>
+            <td>Nmap-scanned every VM from Kali and compared open ports to what each role needs. Moved the pfSense admin page from HTTP to HTTPS.</td>
+            <td><span class="status building">Partially Effective</span></td>
+            <td><span class="risk rl">Low (6)</span></td>
+          </tr>
+          <tr>
+            <td><b>SC-7</b><br><span class="muted">Boundary Protection</span></td>
+            <td>Protect</td>
+            <td>Tested allowed and blocked connections from Kali and Windows. My block rule filtered port 80, kept 443 open, and logged the block.</td>
+            <td><span class="status building">Partially Effective</span></td>
+            <td><span class="risk rm">Medium (9)</span></td>
+          </tr>
+          <tr>
+            <td><b>SI-2</b><br><span class="muted">Flaw Remediation</span></td>
+            <td>Protect</td>
+            <td>Checked every VM for pending updates: Windows Update history, pfSense System &gt; Update and Kali's upgradable packages.</td>
+            <td><span class="status bad">Not Effective</span></td>
+            <td><span class="risk rh">High (16)</span></td>
+          </tr>
+          <tr>
+            <td><b>SI-3</b><br><span class="muted">Malicious Code Protection</span></td>
+            <td>Detect / Protect</td>
+            <td>Created the EICAR test file on Win10. Defender detected it (event 1116) and quarantined it in under two minutes (event 1117).</td>
+            <td><span class="status done">Effective</span></td>
+            <td><span class="risk rl">Low (3)</span></td>
+          </tr>
+          <tr>
+            <td><b>CP-9</b><br><span class="muted">System Backup</span></td>
+            <td>Protect / Recover</td>
+            <td>Backed up the pfSense config, added a test alias, restored the backup and confirmed the alias was gone. Captured VM snapshot lists.</td>
+            <td><span class="status building">Partially Effective</span></td>
+            <td><span class="risk rm">Medium (12)</span></td>
+          </tr>
+          <tr>
+            <td><b>RA-5</b><br><span class="muted">Vulnerability Monitoring &amp; Scanning</span></td>
+            <td>Identify</td>
+            <td>Ran Nmap vuln scripts and the vulners CVE lookup against pfSense and DC01, then reviewed the reports.</td>
+            <td><span class="status building">Partially Effective</span></td>
+            <td><span class="risk rm">Medium (9)</span></td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="findings">
+      <div class="section-head">
+        <h2><span class="num">05</span> Key findings and fixes</h2>
+        <p>The gaps that matter most, with the fix I planned for each. All remediation is targeted for January 5, 2027.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-top"><span class="status bad">High</span><span class="area">SI-2</span></div>
+          <h3>Patching is the biggest gap</h3>
+          <p>DC01 has no updates installed since its March 2022 install media, Windows 10 is out of support, and Kali had 2,345 packages waiting.</p>
+          <p class="fix"><b>Fix:</b> Set a monthly patch day, install DC01's pending updates now, and move the client to Windows 11.</p>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="status building">Medium</span><span class="area">CP-9</span></div>
+          <h3>Backups live on the same drive</h3>
+          <p>The pfSense restore worked, but every backup sits on the same laptop drive as the lab, and that drive filled up during testing.</p>
+          <p class="fix"><b>Fix:</b> Copy encrypted pfSense backups and VM exports off the laptop monthly and test a full VM restore each quarter.</p>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="status building">Medium</span><span class="area">AC-2 / IA-5</span></div>
+          <h3>Account habits</h3>
+          <p>I still used the built-in Administrator for daily admin work, and my three test accounts shared one starting password.</p>
+          <p class="fix"><b>Fix:</b> Do admin work as adm-towsif, give every account its own password, and require a change at first sign-in.</p>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="status building">Medium</span><span class="area">AU-2 / AU-6</span></div>
+          <h3>Logs work, but nobody reviews them</h3>
+          <p>Events are logged, but only checked during testing, with no central collection. DC01's clock also runs about three hours off.</p>
+          <p class="fix"><b>Fix:</b> Review logs weekly with a short checklist, forward them to one place, and fix DC01's time zone.</p>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="status building">Medium</span><span class="area">SC-7</span></div>
+          <h3>LAN allows all outbound</h3>
+          <p>WAN blocks inbound by default, but the default allow-all LAN rule means there's little egress filtering.</p>
+          <p class="fix"><b>Fix:</b> Replace allow-all with rules for only the ports the lab needs, like DNS, HTTP and HTTPS.</p>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="status building">Medium</span><span class="area">RA-5</span></div>
+          <h3>Scans are unauthenticated</h3>
+          <p>Scans found no CVEs on pfSense or DC01, but they ran without credentials, hid service versions and had no schedule.</p>
+          <p class="fix"><b>Fix:</b> Scan every VM monthly and add credentialed scanning, for example OpenVAS.</p>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="status done">Fixed</span><span class="area">CM-7</span></div>
+          <h3>pfSense admin on plain HTTP</h3>
+          <p>My first scan showed the admin page on port 80. I moved it to HTTPS and a rescan confirmed port 80 closed.</p>
+          <p class="fix"><b>Fix:</b> Still open: limit WinRM on DC01 to my admin machine and write an allowed-services list per VM.</p>
+        </article>
+      </div>
+      <div class="worked">
+        <h3>What worked</h3>
+        <p><b>AC-7:</b> five wrong passwords locked jdoe out, and DC01 logged event 4740. <b>SI-3:</b> Defender caught the EICAR file right away and quarantined it in under two minutes.</p>
+      </div>
+    </section>
+
+    <section id="evidence">
+      <div class="section-head">
+        <h2><span class="num">06</span> Evidence</h2>
+        <p>Every screenshot and scan output is named after its control, so each file matches its row. Passwords, keys and personal details are removed.</p>
+      </div>
+      <div class="gallery">
+        <figure class="shot">
+          <img src="assets/nist/AC-2_lab-accounts.png" alt="Get-ADUser output showing jdoe and adm-towsif enabled and tempuser disabled" loading="lazy">
+          <figcaption>AC-2: test accounts in the Lab OU, with tempuser disabled</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/nist/AC-7_lockout-policy.png" alt="Domain password and lockout policy settings in PowerShell" loading="lazy">
+          <figcaption>AC-7 / IA-5: lockout after 5 tries and the 12-character password policy</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/nist/SI-3_eicar-detected.png" alt="Microsoft Defender detecting the EICAR test file" loading="lazy">
+          <figcaption>SI-3: Defender flags the EICAR test file on Win10</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/nist/SC-7_blocked-log.png" alt="pfSense firewall log showing the blocked port 80 connection" loading="lazy">
+          <figcaption>SC-7: pfSense logs the blocked connection</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/nist/SI-2_windows-update-history-dc01.png" alt="DC01 update history ending in March 2022" loading="lazy">
+          <figcaption>SI-2: DC01's newest update is from March 2022</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/nist/CP-9_restore-test.png" alt="pfSense after restoring the config backup" loading="lazy">
+          <figcaption>CP-9: after the restore, the CP9_TEST alias is gone</figcaption>
+        </figure>
+      </div>
+      <!-- Once the NIST repo is public, add:
+      <div class="cta"><a class="btn ghost" href="https://github.com/towsifpolok/NIST-Lab-Assessment" target="_blank" rel="noopener">Full matrix and evidence on GitHub &rarr;</a></div>
+      -->
+    </section>
+
+    <section id="next">
+      <div class="section-head">
+        <h2><span class="num">07</span> Next steps</h2>
+      </div>
+      <p class="lede">
+        After the fixes, I'm rebuilding the lab on Windows 11 and Windows Server 2025 to match current enterprise setups.
+        I ran this first round on Windows 10 and Server 2022 on purpose, so I can see what changes when the same controls
+        are tested on newer systems.
+      </p>
+    </section>
+
+    <section id="learned">
+      <div class="section-head">
+        <h2><span class="num">08</span> What I learned</h2>
+      </div>
+      <ul class="learned">
+        <li>I learned how to deploy and configure an Active Directory environment on Windows Server, from promoting the domain controller to setting up DNS.</li>
+        <li>I gained hands-on experience managing users, groups, OUs and privileges.</li>
+        <li>I learned how to put security policies in place with Group Policy, including least privilege, password requirements and account lockout settings.</li>
+        <li>I strengthened my troubleshooting and security analysis skills by fixing network and DNS issues, scanning systems with Kali, and verifying security events in the logs.</li>
+      </ul>
+      <div class="cta">
+        <a class="btn ghost" href="index.html#projects">Back to projects</a>
+        <a class="btn ghost" href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Towsif Polok &middot; Hosted on GitHub Pages</p>
+  </footer>
+
+</body>
+</html>

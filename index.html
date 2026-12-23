@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Towsif Polok | IT & Cybersecurity Portfolio</title>
-  <meta name="description" content="Portfolio of Towsif Polok, IT and cybersecurity student at George Mason University. Home labs, security projects, web work, and research.">
+  <meta name="description" content="Portfolio of Towsif Polok, IT and cybersecurity student at George Mason University. NIST SP 800-53 home lab assessment, security projects, automation and research.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -15,6 +15,7 @@
   <header class="topbar">
     <a class="brand" href="#top"><span class="prompt">~/</span>towsifpolok</a>
     <nav>
+      <a href="#nist">NIST Lab</a>
       <a href="#projects">Projects</a>
       <a href="#research">Research</a>
       <a href="#skills">Skills</a>
@@ -26,30 +27,124 @@
 
     <!-- HERO -->
     <section class="hero">
-      <p class="kicker">IT &amp; Cybersecurity &middot; George Mason University</p>
-      <h1>Towsif Polok</h1>
-      <p class="lede">
-        I'm an IT student concentrating in cybersecurity. I build home labs, break and rebuild networks, and write about
-        the tech I study. This page tracks what I've finished and what I'm working on right now.
-      </p>
-      <div class="hero-meta">
-        <span class="badge cert">CompTIA Network+</span>
-        <span class="badge cert">CompTIA Security+</span>
-        <span class="badge">B.S. IT, Cybersecurity &middot; May 2028</span>
+      <div class="hero-text">
+        <p class="kicker">IT &amp; Cybersecurity &middot; George Mason University</p>
+        <h1>Towsif Polok</h1>
+        <p class="headline">
+          <span>Security &amp; GRC Analyst in Training</span>
+          <span>NIST 800-53 Lab Assessment</span>
+          <span>CompTIA Security+</span>
+          <span>Network+</span>
+        </p>
+        <p class="lede">
+          I'm an IT student concentrating in cybersecurity. I built a four-VM home lab and assessed it against
+          NIST SP 800-53, testing 12 controls with real evidence and tracking every gap in a risk register.
+        </p>
+        <div class="cta">
+          <a class="btn primary" href="nist-lab.html">See the NIST case study</a>
+          <a class="btn ghost" href="#projects">View projects</a>
+          <a class="btn ghost" href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+        </div>
+        <div class="hero-meta">
+          <span class="badge cert">CompTIA Security+</span>
+          <span class="badge cert">CompTIA Network+</span>
+          <span class="badge">B.S. IT, Cybersecurity &middot; May 2028</span>
+        </div>
+        <p class="seeking">
+          <span class="dot"></span> Looking for summer 2027 internships in IT, security and GRC.
+        </p>
       </div>
-      <p class="seeking">
-        <span class="dot"></span> Looking for internships or entry-level IT jobs. Reach out via GitHub or email (towsifpolok08@gmail.com).
-      </p>
+
+      <figure class="lab-visual">
+        <div class="bar"><i></i><i></i><i></i> nistlab.local <b>12 controls tested</b></div>
+        <svg viewBox="0 0 520 380" role="img" aria-labelledby="labsvg-title">
+          <title id="labsvg-title">Home lab network: the internet reaches pfSense, which blocks inbound traffic and serves an internal network with a domain controller, a Windows 10 client and a Kali Linux assessment machine.</title>
+          <rect class="zone" x="12" y="176" width="496" height="170" rx="12"/>
+          <text class="zone-label" x="26" y="196">labnet · internal network</text>
+          <path class="net" d="M260 52 V96"/>
+          <path class="net" d="M260 148 V214"/>
+          <path class="net" d="M100 214 H420"/>
+          <path class="net" d="M100 214 V246 M260 214 V246 M420 214 V246"/>
+          <path class="flow deny" d="M260 52 V84"/>
+          <path class="blockx" d="M252 78 L268 92 M268 78 L252 92"/>
+          <path class="flow" d="M260 148 V214 H100 V246"/>
+          <path class="flow" d="M100 246 V214 H260 V246"/>
+          <path class="flow scan" d="M420 246 V214 H260 V246"/>
+          <g class="node"><rect x="200" y="8" width="120" height="44"/><text x="260" y="29" text-anchor="middle">Internet</text><text class="sub" x="260" y="44" text-anchor="middle">WAN</text></g>
+          <g class="node fw"><rect x="180" y="96" width="160" height="52"/><text x="260" y="119" text-anchor="middle">pfSense</text><text class="sub" x="260" y="136" text-anchor="middle">firewall · router · DHCP</text></g>
+          <g class="node"><rect x="26" y="246" width="148" height="62"/><text x="100" y="272" text-anchor="middle">DC01</text><text class="sub" x="100" y="290" text-anchor="middle">Server 2022 · AD DS</text></g>
+          <g class="node"><rect x="186" y="246" width="148" height="62"/><text x="260" y="272" text-anchor="middle">Windows 10</text><text class="sub" x="260" y="290" text-anchor="middle">domain-joined client</text></g>
+          <g class="node kali"><rect x="346" y="246" width="148" height="62"/><text x="420" y="272" text-anchor="middle">Kali Linux</text><text class="sub" x="420" y="290" text-anchor="middle">assessor · Nmap scans</text></g>
+          <text class="zone-label" x="26" y="334" style="fill:var(--muted)">green: allowed traffic · amber: scans · red: blocked inbound</text>
+        </svg>
+        <figcaption>The lab I assessed: pfSense in front of an Active Directory domain, with Kali as the scanning box.</figcaption>
+      </figure>
+    </section>
+
+    <!-- STATS -->
+    <div class="stats" aria-label="Highlights">
+      <div><strong>12</strong><span>NIST controls tested</span></div>
+      <div><strong>8</strong><span>control families</span></div>
+      <div><strong>4</strong><span>VMs in my home lab</span></div>
+      <div><strong>2</strong><span>CompTIA certs</span></div>
+    </div>
+
+    <!-- FEATURED: NIST CASE STUDY -->
+    <section id="nist">
+      <div class="section-head">
+        <h2><span class="num">01</span> Featured: NIST SP 800-53 Lab Assessment</h2>
+        <p>My main project. A full control assessment of a lab I built myself.</p>
+      </div>
+      <div class="feature">
+        <div>
+          <h3>Assessing my home lab like an auditor would</h3>
+          <p>
+            I assessed my own lab against 12 rows of NIST SP 800-53 Rev. 5 controls, tested each one hands-on with
+            SP 800-53A methods, saved the evidence, mapped every control to NIST CSF 2.0, and rated each gap with a fix and
+            a target date in my risk register.
+          </p>
+          <ul class="checks">
+            <li>Built Active Directory (nistlab.local) with group policies for passwords, lockout and auditing</li>
+            <li>Locked out a test account, caught the EICAR file with Defender, and restored a pfSense backup</li>
+            <li>Found the biggest gap myself: the domain controller had no updates since its install media</li>
+          </ul>
+          <p class="result-line"><b>Results:</b> 2 effective, 9 partially effective, 1 not effective &middot; 1 high, 6 medium, 5 low risks</p>
+          <a class="btn primary" href="nist-lab.html">Read the case study</a>
+        </div>
+        <div class="family-grid" aria-label="Controls tested">
+          <span>AC-2</span><span>AC-6</span><span>AC-7</span>
+          <span>IA-5</span><span>AU-2 / AU-6</span><span>CM-2</span>
+          <span>CM-7</span><span>SC-7</span><span>SI-2</span>
+          <span>SI-3</span><span>CP-9</span><span>RA-5</span>
+        </div>
+      </div>
     </section>
 
     <!-- PROJECTS -->
     <section id="projects">
       <div class="section-head">
-        <h2><span class="num">01</span> Projects &amp; Labs</h2>
+        <h2><span class="num">02</span> Projects &amp; Labs</h2>
         <p>Hands-on work. Status tags show what's finished and what I'm still building.</p>
       </div>
 
       <div class="grid">
+        <article class="card">
+          <div class="card-top">
+            <span class="status done">Complete</span>
+            <span class="area">GRC &middot; NIST</span>
+          </div>
+          <h3>NIST SP 800-53 Control Assessment</h3>
+          <p>
+            Assessed my home lab against 12 NIST SP 800-53 controls across 8 families, with SP 800-53A test procedures,
+            CSF 2.0 mapping, evidence for each control and a scored risk register.
+          </p>
+          <ul class="tags">
+            <li>NIST SP 800-53</li><li>CSF 2.0</li><li>Active Directory</li><li>pfSense</li><li>Nmap</li>
+          </ul>
+          <div class="links">
+            <a href="nist-lab.html">Case study &rarr;</a>
+          </div>
+        </article>
         <article class="card">
           <div class="card-top">
             <span class="status done">Complete</span>
@@ -91,14 +186,14 @@
 
         <article class="card">
           <div class="card-top">
-            <span class="status building">In progress</span>
+            <span class="status done">Complete</span>
             <span class="area">Identity &middot; Windows</span>
           </div>
           <h3>Active Directory Home Lab</h3>
           <p>
-            Building an enterprise-style Active Directory environment on Windows Server 2022 with a Windows 10 client
-            joined to the domain. I'm currently hardening it further and adding more of the setup you'd see in a
-            real organization.
+            An Active Directory domain (nistlab.local) on Windows Server 2022 with a domain-joined Windows 10 client,
+            Lab OUs, standard, admin and disabled test accounts, and group policies for passwords, lockout and auditing.
+            It became the core of my NIST assessment.
           </p>
           <ul class="tags">
             <li>Windows Server 2022</li><li>Active Directory</li><li>Windows 10</li><li>Virtualization</li>
@@ -110,20 +205,20 @@
 
         <article class="card">
           <div class="card-top">
-            <span class="status building">Rebuilding</span>
+            <span class="status done">Complete</span>
             <span class="area">Network Security</span>
           </div>
           <h3>pfSense Firewall Lab</h3>
           <p>
-            A virtual network with pfSense as the firewall and router in front of Kali Linux and Windows VMs. I've
-            used it for traffic analysis and scanning labs, and I'm now rebuilding it from scratch to add more
-            features and segmentation.
+            A virtual network with pfSense as the firewall and router in front of Kali Linux and Windows VMs. I rebuilt
+            it from scratch, moved the admin page to HTTPS, and used it as the boundary I tested for SC-7 in my NIST
+            assessment.
           </p>
           <ul class="tags">
             <li>pfSense</li><li>Kali Linux</li><li>Wireshark</li><li>Nmap</li>
           </ul>
           <div class="links">
-            <span class="soon">Write-up coming soon</span>
+            <a href="nist-lab.html#findings">See it in the case study &rarr;</a>
           </div>
         </article>
 
@@ -188,7 +283,7 @@
     <!-- RESEARCH -->
     <section id="research">
       <div class="section-head">
-        <h2><span class="num">02</span> Research &amp; Presentations</h2>
+        <h2><span class="num">03</span> Research &amp; Presentations</h2>
         <p>Papers and talks from my coursework at GMU.</p>
       </div>
 
@@ -255,7 +350,7 @@
     <!-- SKILLS -->
     <section id="skills">
       <div class="section-head">
-        <h2><span class="num">03</span> Skills &amp; Tools</h2>
+        <h2><span class="num">04</span> Skills &amp; Tools</h2>
       </div>
       <div class="skills">
         <div class="skill-group">
@@ -287,15 +382,12 @@
 
     <!-- CONTACT -->
     <section id="contact" class="contact">
-      <h2><span class="num">04</span> Get in touch</h2>
-      <p>Open to internships and entry-level IT and security roles. The best way to reach me is below.</p>
+      <h2><span class="num">05</span> Get in touch</h2>
+      <p>Open to internships and entry-level IT, security and GRC roles. Email me at towsifpolok08@gmail.com or reach me below.</p>
       <div class="contact-links">
+        <a class="btn" href="https://www.linkedin.com/in/towsif-polok" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn" href="https://github.com/towsifpolok" target="_blank" rel="noopener">GitHub</a>
-        <!-- Add when ready:
-        <a class="btn" href="https://www.linkedin.com/in/YOUR-HANDLE" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn" href="mailto:YOUR-EMAIL">Email</a>
-        <a class="btn" href="resume.pdf" target="_blank">Resume (PDF)</a>
-        -->
+        <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
       </div>
     </section>
 
