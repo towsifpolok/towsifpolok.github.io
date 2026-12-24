@@ -1,401 +1,395 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Towsif Polok | IT & Cybersecurity Portfolio</title>
-  <meta name="description" content="Portfolio of Towsif Polok, IT and cybersecurity student at George Mason University. NIST SP 800-53 home lab assessment, security projects, automation and research.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Towsif Polok | IT &amp; Cybersecurity Portfolio</title>
+<meta name="description" content="Portfolio of Towsif Polok, IT and cybersecurity student at George Mason University. NIST SP 800-53 home lab assessment, security projects, automation and research.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#0e1116,#f2f4f7);--mut:light-dark(#4b5461,#a6afbc);--soft:light-dark(#f2f4f7,#171b22);--edge:light-dark(#dde1e7,#2a303a);--blue:light-dark(#0a5cff,#4d8bff);--red:light-dark(#e6261f,#ff5a4f);--green:light-dark(#00a05a,#2bc77f);--amber:#ffb400}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(max-width:700px){html{scroll-padding-top:124px}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px)}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;border:2px solid var(--ink);font-weight:600;text-decoration:none;background:none;font:inherit;font-weight:600;cursor:pointer;color:var(--ink)}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:hover{background:var(--soft)}.btn.solid:hover{background:color-mix(in srgb,var(--ink) 85%,var(--blue))}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.lede{color:var(--mut);max-width:62ch;margin:14px 0 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
 
-  <header class="topbar">
-    <a class="brand" href="#top"><span class="prompt">~/</span>towsifpolok</a>
-    <nav>
-      <a href="#nist">NIST Lab</a>
-      <a href="#projects">Projects</a>
-      <a href="#research">Research</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
+<style>
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--edge)}
+.nav .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;font-size:18px}
+.station{position:relative;width:34px;height:24px;display:grid;place-items:center;flex:none}
+.station::before{content:"";position:absolute;inset:8px 0;border-radius:4px;background:linear-gradient(90deg,var(--red) 50%,var(--blue) 50%)}
+.station::after{content:"";position:relative;width:22px;height:22px;border-radius:50%;border:4px solid var(--ink);background:var(--bg)}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto;align-items:center}
+.links a{text-decoration:none;font-weight:600;color:var(--mut);padding:8px 0}
+.links a:hover{color:var(--ink)}
+@media(max-width:860px){.links a.opt{display:none}}
+</style>
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="#top"><span class="station" aria-hidden="true"></span>Towsif Polok</a>
+  <div class="links">
+    <a href="#nist">NIST lab</a><a href="#projects">Projects</a><a class="opt" href="#path">Certifications</a><a class="opt" href="#work">Experience</a><a class="opt" href="#research">Research</a><a href="#contact">Contact</a>
+    <a class="btn solid" href="resume.pdf">Resume</a>
+  </div>
+</div></nav>
 
-  <main id="top">
-
-    <!-- HERO -->
-    <section class="hero">
-      <div class="hero-text">
-        <p class="kicker">IT &amp; Cybersecurity &middot; George Mason University</p>
-        <h1>Towsif Polok</h1>
-        <p class="headline">
-          <span>Security &amp; GRC Analyst in Training</span>
-          <span>NIST 800-53 Lab Assessment</span>
-          <span>CompTIA Security+</span>
-          <span>Network+</span>
-        </p>
-        <p class="lede">
-          I'm an IT student concentrating in cybersecurity. I built a four-VM home lab and assessed it against
-          NIST SP 800-53, testing 13 controls across 12 assessment areas with real evidence and tracking every gap in a risk register.
-        </p>
-        <div class="cta">
-          <a class="btn primary" href="nist-lab.html">See the NIST case study</a>
-          <a class="btn ghost" href="#projects">View projects</a>
-          <a class="btn ghost" href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
-        </div>
-        <div class="hero-meta">
-          <span class="badge cert">CompTIA Security+</span>
-          <span class="badge cert">CompTIA Network+</span>
-          <span class="badge">B.S. IT, Cybersecurity &middot; May 2028</span>
-        </div>
-        <p class="seeking">
-          <span class="dot"></span> Looking for summer 2027 internships in IT, security and GRC.
-        </p>
-      </div>
-
-      <figure class="lab-visual">
-        <div class="bar"><i></i><i></i><i></i> nistlab.local <b>13 controls tested</b></div>
-        <svg viewBox="0 0 520 380" role="img" aria-labelledby="labsvg-title">
-          <title id="labsvg-title">Home lab network: the internet reaches pfSense, which blocks inbound traffic and serves an internal network with a domain controller, a Windows 10 client and a Kali Linux assessment machine.</title>
-          <rect class="zone" x="12" y="176" width="496" height="170" rx="12"/>
-          <text class="zone-label" x="26" y="196">labnet · internal network</text>
-          <path class="net" d="M260 52 V96"/>
-          <path class="net" d="M260 148 V214"/>
-          <path class="net" d="M100 214 H420"/>
-          <path class="net" d="M100 214 V246 M260 214 V246 M420 214 V246"/>
-          <path class="flow deny" d="M260 52 V84"/>
-          <path class="blockx" d="M252 78 L268 92 M268 78 L252 92"/>
-          <path class="flow" d="M260 148 V214 H100 V246"/>
-          <path class="flow" d="M100 246 V214 H260 V246"/>
-          <path class="flow scan" d="M420 246 V214 H260 V246"/>
-          <g class="node"><rect x="200" y="8" width="120" height="44"/><text x="260" y="29" text-anchor="middle">Internet</text><text class="sub" x="260" y="44" text-anchor="middle">WAN</text></g>
-          <g class="node fw"><rect x="180" y="96" width="160" height="52"/><text x="260" y="119" text-anchor="middle">pfSense</text><text class="sub" x="260" y="136" text-anchor="middle">firewall · router · DHCP</text></g>
-          <g class="node"><rect x="26" y="246" width="148" height="62"/><text x="100" y="272" text-anchor="middle">DC01</text><text class="sub" x="100" y="290" text-anchor="middle">Server 2022 · AD DS</text></g>
-          <g class="node"><rect x="186" y="246" width="148" height="62"/><text x="260" y="272" text-anchor="middle">Windows 10</text><text class="sub" x="260" y="290" text-anchor="middle">domain-joined client</text></g>
-          <g class="node kali"><rect x="346" y="246" width="148" height="62"/><text x="420" y="272" text-anchor="middle">Kali Linux</text><text class="sub" x="420" y="290" text-anchor="middle">assessor · Nmap scans</text></g>
-          <text class="zone-label" x="26" y="334" style="fill:var(--muted)">green: allowed traffic · amber: scans · red: blocked inbound</text>
-        </svg>
-        <figcaption>The lab I assessed: pfSense in front of an Active Directory domain, with Kali as the scanning box.</figcaption>
-      </figure>
-    </section>
-
-    <!-- STATS -->
-    <div class="stats" aria-label="Highlights">
-      <div><strong>13</strong><span>NIST controls tested</span></div>
-      <div><strong>8</strong><span>control families</span></div>
-      <div><strong>4</strong><span>VMs in my home lab</span></div>
-      <div><strong>2</strong><span>CompTIA certs</span></div>
+<style>
+.hero{padding-bottom:20px}
+.hero h1{font-size:clamp(48px,9vw,96px);letter-spacing:-.035em}
+.seek{display:inline-flex;align-items:center;gap:10px;font-weight:600;margin-bottom:18px}
+.seek i{width:12px;height:12px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 25%,transparent)}
+.hero .lede{font-size:18px;color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.mapbox{margin-top:30px;border-radius:22px;background:var(--soft);padding:12px}
+.fig{position:relative;height:380px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{paint-order:stroke;stroke:var(--soft);stroke-width:4px;stroke-linejoin:round}
+.cap{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 8px 2px;color:var(--mut);font-size:14px}
+.cap span{display:inline-flex;align-items:center;gap:8px}
+.cap b{width:22px;height:6px;border-radius:3px;display:inline-block}
+@media(max-width:560px){.fig{height:600px}}
+</style>
+<header class="band hero" id="top"><div class="wrap">
+  <div class="seek"><i aria-hidden="true"></i>Seeking IT and cybersecurity internships for summer 2027</div>
+  <h1>Towsif Polok</h1>
+  <p class="lede">I'm an IT student at George Mason University, concentrating in cybersecurity. I run a home lab where I attack my own network and then work out how to detect it, and I've assessed it against NIST SP 800-53. I also build small AI tools that make security work faster.</p>
+  <div class="cta">
+    <a class="btn solid" href="nist-lab.html">See the NIST case study</a>
+    <a class="btn" href="resume.pdf">View resume</a>
+    <a class="btn" href="https://www.linkedin.com/in/towsif-polok">LinkedIn</a>
+    <a class="btn" href="https://github.com/towsifpolok">GitHub</a>
+    <a class="btn" href="#contact">Email</a>
+  </div>
+  <div class="mapbox">
+    <div class="fig" id="map" role="img" aria-label="Home lab network: Internet to a pfSense firewall to an internal network, which connects a Windows Server 2022 domain controller, a Windows 10 client and a Kali Linux attack box. All of it was inside my NIST SP 800-53 assessment. A dashed line shows the planned log feed to SentinelAI on Google Cloud."><svg></svg></div>
+    <div class="cap">
+      <span><b style="background:var(--blue)"></b>Lab network</span>
+      <span><b style="background:var(--red)"></b>Scans and tests from Kali</span>
+      <span><b style="background:repeating-linear-gradient(90deg,var(--green) 0 6px,transparent 6px 10px)"></b>Logs to SentinelAI (planned)</span>
+      <span><b style="background:var(--amber)"></b>NIST SP 800-53 assessment scope</span>
     </div>
+  </div>
+</div></header>
 
-    <!-- FEATURED: NIST CASE STUDY -->
-    <section id="nist">
-      <div class="section-head">
-        <h2><span class="num">01</span> Featured: NIST SP 800-53 Lab Assessment</h2>
-        <p>My main project. A full control assessment of a lab I built myself.</p>
-      </div>
-      <div class="feature">
-        <div>
-          <h3>Assessing my home lab like an auditor would</h3>
-          <p>
-            I assessed my own lab against 13 NIST SP 800-53 Rev. 5 controls in 12 assessment areas, tested each one hands-on with
-            SP 800-53A methods, saved the evidence, mapped every control to NIST CSF 2.0, and rated each gap with a fix and
-            a target date in my risk register.
-          </p>
-          <ul class="checks">
-            <li>Built Active Directory (nistlab.local) with group policies for passwords, lockout and auditing</li>
-            <li>Locked out a test account, caught the EICAR file with Defender, and restored a pfSense backup</li>
-            <li>Found the biggest gap myself: the domain controller had no updates since its install media</li>
-          </ul>
-          <p class="result-line"><b>Results:</b> of the 12 areas, 2 effective, 9 partially effective, 1 not effective &middot; 1 high, 6 medium, 5 low risks</p>
-          <a class="btn primary" href="nist-lab.html">Read the case study</a>
-        </div>
-        <div class="family-grid" aria-label="Controls tested">
-          <span>AC-2</span><span>AC-6</span><span>AC-7</span>
-          <span>IA-5</span><span>AU-2 / AU-6</span><span>CM-2</span>
-          <span>CM-7</span><span>SC-7</span><span>SI-2</span>
-          <span>SI-3</span><span>CP-9</span><span>RA-5</span>
-        </div>
-      </div>
-    </section>
+<style>
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px}
+.stat{padding:18px 4px;border-top:4px solid var(--ink)}
+.stat strong{display:block;font-size:clamp(36px,5vw,52px);font-weight:800;line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.stat span{display:block;margin-top:8px;color:var(--mut);font-size:15px}
+</style>
+<section class="band" style="padding-top:12px" aria-label="At a glance"><div class="wrap stats">
+  <div class="stat"><strong>13</strong><span>NIST SP 800-53 controls tested</span></div>
+  <div class="stat"><strong>2</strong><span>CompTIA certs: Security+ and Network+</span></div>
+  <div class="stat"><strong>10</strong><span>Projects built or in progress</span></div>
+  <div class="stat"><strong>15+</strong><span>New hires trained as a shift lead</span></div>
+  <div class="stat"><strong>4 yrs</strong><span>Leading teams on the job</span></div>
+  <div class="stat"><strong>3</strong><span>Languages: English, Bengali, Hindi</span></div>
+</div></section>
 
-    <!-- PROJECTS -->
-    <section id="projects">
-      <div class="section-head">
-        <h2><span class="num">02</span> Projects &amp; Labs</h2>
-        <p>Hands-on work. Status tags show what's finished and what I'm still building.</p>
-      </div>
+<style>
+.nist ul.did{margin:22px 0 0;padding-left:20px;max-width:75ch}
+.nist ul.did li{margin-top:6px}
+.audit{list-style:none;margin:34px 0 0;padding:0;position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.audit::before{content:"";position:absolute;left:0;right:0;top:11px;height:10px;border-radius:5px;background:var(--red)}
+.audit li{position:relative;padding-right:8px}
+.audit i{display:grid;align-self:start;place-items:center;width:32px;height:32px;border-radius:50%;border:5px solid var(--ink);background:var(--bg);color:var(--ink);font:800 14px/1 Figtree,system-ui,sans-serif}
+.audit .full i{background:var(--green);border-color:var(--green);color:light-dark(#fff,#0e1116)}
+.audit .part i{border-color:var(--amber)}
+.audit .none i{background:var(--red);border-color:var(--red);color:light-dark(#fff,#0e1116)}
+.audit strong{display:block;margin-top:10px;font-size:16px;line-height:1.2}
+.audit span{display:block;font-size:13px;line-height:1.35;color:var(--mut);margin-top:3px}
+.tally{display:flex;flex-wrap:wrap;gap:8px 26px;margin:26px 0 0;font-weight:600}
+.tally span{display:inline-flex;align-items:center;gap:9px}
+.tally i{width:16px;height:16px;border-radius:50%;border:4px solid}
+.tally .risks{color:var(--mut)}
+@media(max-width:1000px){.audit{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(6,auto);grid-auto-flow:column;column-gap:20px}
+.audit::before{display:none}
+.audit li{display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:12px;padding:0 0 16px;align-content:start}
+.audit li::before{content:"";position:absolute;left:11px;top:0;bottom:0;width:10px;background:var(--red)}
+.audit li:nth-child(6n+1)::before{top:14px}.audit li:nth-child(6n)::before{bottom:auto;height:14px}
+.audit i{position:relative;grid-row:span 2}.audit strong{margin-top:0}}
+</style>
+<section class="band nist" id="nist"><div class="wrap">
+  <h2>Assessing my home lab like an auditor would</h2>
+  <p class="lede">I assessed my own lab against 13 NIST SP 800-53 Rev. 5 controls in 12 assessment areas. I tested each one hands-on with SP 800-53A methods, saved the evidence, mapped every control to NIST CSF 2.0, and rated each gap with a fix and a target date in my risk register.</p>
+  <ol class="audit" id="audit" aria-label="Result for each of the 12 assessment areas"></ol>
+  <div class="tally">
+    <span><i style="border-color:var(--green);background:var(--green)"></i>2 effective</span>
+    <span><i style="border-color:var(--amber)"></i>9 partially effective</span>
+    <span><i style="border-color:var(--red);background:var(--red)"></i>1 not effective</span>
+    <span class="risks">Risks: 1 high, 6 medium, 5 low</span>
+  </div>
+  <ul class="did">
+    <li>Built Active Directory (nistlab.local) with group policies for passwords, lockout and auditing.</li>
+    <li>Locked out a test account, caught the EICAR file with Defender, and restored a pfSense backup.</li>
+    <li>Found the biggest gap myself: the domain controller had no updates since its install media.</li>
+  </ul>
+  <div class="cta">
+    <a class="btn solid" href="nist-lab.html">Read the case study</a>
+    <a class="btn" href="https://github.com/towsifpolok/nist-800-53-home-lab">Matrix and evidence on GitHub</a>
+  </div>
+</div></section>
 
-      <div class="grid">
-        <article class="card">
-          <div class="card-top">
-            <span class="status done">Complete</span>
-            <span class="area">GRC &middot; NIST</span>
-          </div>
-          <h3>NIST SP 800-53 Control Assessment</h3>
-          <p>
-            Assessed my home lab against 13 NIST SP 800-53 controls in 12 assessment areas across 8 families, with SP 800-53A test procedures,
-            CSF 2.0 mapping, evidence for each control and a scored risk register.
-          </p>
-          <ul class="tags">
-            <li>NIST SP 800-53</li><li>CSF 2.0</li><li>Active Directory</li><li>pfSense</li><li>Nmap</li>
-          </ul>
-          <div class="links">
-            <a href="nist-lab.html">Case study &rarr;</a>
-          </div>
-        </article>
-        <article class="card">
-          <div class="card-top">
-            <span class="status done">Complete</span>
-            <span class="area">AI &middot; Automation</span>
-          </div>
-          <h3>Meeting Prep Assistant</h3>
-          <p>
-            I built an AI assistant that turns client notes into clear, one-page meeting briefs for financial advisors. It checks
-            policy guidance, verifies figures against the source documents, and evaluates each brief. After the live testing that revealed three
-            issues, I fixed each one and added a check to prevent them from happening again. 
-          </p>
-          <ul class="tags">
-            <li>Python</li><li>Gemini API</li><li>scikit-learn</li><li>pytest</li>
-          </ul>
-          <div class="links">
-            <a href="https://github.com/towsifpolok/meeting-prep-assistant" target="_blank" rel="noopener">GitHub repo &rarr;</a>
-          </div>
-        </article>
+<style>
+.phead{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--edge);background:var(--bg);color:var(--ink);font:inherit;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.filters button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.filters i{width:12px;height:12px;border-radius:50%}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.card{border:1px solid var(--edge);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.ct{display:flex;align-items:center;gap:12px}
+.badge{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:light-dark(#fff,#0e1116);font-weight:800;font-size:15px}
+.card.wide{grid-column:1/-1}
+.card h3{font-size:22px}
+.card .none{color:var(--mut);font-size:15px}
+.st{margin-left:auto;font-size:13px;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;color:var(--mut)}
+.st i{width:8px;height:8px;border-radius:50%}
+.card p{margin:0;color:var(--mut)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.tags span{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--soft)}
+.card .go{font-weight:600;text-underline-offset:3px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="projects" style="background:var(--soft)"><div class="wrap">
+  <div class="phead">
+    <div><h2>Things I've built</h2><p class="lede">Each project sits on a line, like stations on a map. Pick a line to filter.</p></div>
+    <div class="filters" id="filters"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
 
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
+.about p{margin:14px 0 0;max-width:62ch}
+.skills{display:grid;gap:18px}
+.skills h3{font-size:17px;display:flex;align-items:center;gap:10px}
+.skills h3 i{width:22px;height:6px;border-radius:3px}
+.skills ul{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.skills li{font-size:14px;padding:4px 12px;border:1px solid var(--edge);border-radius:999px}
+@media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="about"><div class="wrap about">
+  <div>
+    <h2>Why security, and how I work</h2>
+    <p>I'm a first-generation college student and I've worked since high school. Four years running restaurant shifts taught me to train people, fix whatever breaks in the middle of a rush (POS systems, payment terminals, the network) and keep a team steady while I do it.</p>
+    <p>I bring the same habits to security: document everything, find the real cause, and explain it in plain words. Right now I'm focused on detection and SOC work, governance and risk with NIST frameworks, and cloud and AI security. My next certification is CySA+.</p>
+    <p>I hold an A.S. in Information Technology from NOVA and I'm finishing a B.S. in IT with a cybersecurity concentration at George Mason, graduating May 2028.</p>
+  </div>
+  <div class="skills" id="skills"></div>
+</div></section>
 
-        <article class="card">
-          <div class="card-top">
-            <span class="status done">Complete</span>
-            <span class="area">AI &middot; Automation</span>
-          </div>
-          <h3>Client Intake Automation</h3>
-          <p>
-           Low-code workflow that logs client meeting requests from Microsoft Forms to Excel, routes urgent ones, confirms with the client, and sends a weekday digest. 
-           Try/catch error handling alerts the operator with a link to the failed run
-          </p>
-          <ul class="tags">
-            <li>Power Automate</li><li>Microsoft Forms</li><li>Excel Online</li><li>Outlook</li>
-          </ul>
-          <div class="links">
-            <a href="https://github.com/towsifpolok/client-intake-automation" target="_blank" rel="noopener">GitHub repo &rarr;</a>
-          </div>
-        </article>
+<style>
+.path{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:36px}
+.path::before{content:"";position:absolute;left:0;right:0;top:15px;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--blue) 0 58%,color-mix(in srgb,var(--blue) 30%,var(--bg)) 58%)}
+.stop{position:relative;padding-right:10px}
+.dot{width:40px;height:40px;border-radius:50%;background:var(--bg);border:6px solid var(--ink);position:relative}
+.stop.next .dot{border-style:dashed;border-color:var(--mut)}
+.stop .when{display:block;margin-top:12px;font-size:14px;color:var(--mut);white-space:nowrap}
+.stop strong{display:block;font-size:17px;line-height:1.25;margin-top:2px}
+.stop small{display:block;font-size:14px;color:var(--mut);margin-top:4px}
+@media(max-width:760px){.path{grid-template-columns:minmax(0,1fr);gap:22px}.path::before{left:15px;right:auto;top:0;bottom:0;width:10px;height:auto;background:linear-gradient(180deg,var(--blue) 0 62%,color-mix(in srgb,var(--blue) 30%,var(--bg)) 62%)}.stop{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:16px}.stop .dot{grid-row:span 3}.stop .when{margin-top:0}}
+</style>
+<section class="band" id="path" style="background:var(--soft)"><div class="wrap">
+  <h2>My route so far</h2>
+  <p class="lede">Degrees and certifications, in order. Solid stations are done; dashed ones are next.</p>
+  <div class="path">
+    <div class="stop"><div class="dot"></div><span class="when">2025</span><strong>A.S. in IT</strong><small>NOVA Community College</small></div>
+    <div class="stop"><div class="dot"></div><span class="when">May 2025</span><strong>CompTIA Security+</strong><small>Earned</small></div>
+    <div class="stop"><div class="dot"></div><span class="when">Jun 2025</span><strong>CompTIA Network+</strong><small>Earned</small></div>
+    <div class="stop"><div class="dot" style="border-color:var(--blue)"></div><span class="when">Now</span><strong>B.S. in IT, cybersecurity</strong><small>George Mason University</small></div>
+    <div class="stop next"><div class="dot"></div><span class="when">Next</span><strong>CompTIA CySA+</strong><small>Planned</small></div>
+    <div class="stop next"><div class="dot"></div><span class="when">May 2028</span><strong>Graduate</strong><small>George Mason University</small></div>
+  </div>
+</div></section>
 
+<style>
+.jobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.job{border-top:4px solid var(--ink);padding-top:16px}
+.job h3{font-size:22px}
+.job .meta{color:var(--mut);margin-top:6px;font-size:15px}
+.job ul{margin:12px 0 0;padding-left:20px}
+.job li{margin-top:6px}
+@media(max-width:760px){.jobs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="work"><div class="wrap">
+  <h2>Experience</h2>
+  <p class="lede">Not IT titles, but real IT problems: broken terminals, down networks and new people to train, all during service.</p>
+  <div class="jobs">
+    <article class="job"><h3>Shift Manager, SnoCream</h3><div class="meta">Oct 2025 to present</div>
+      <ul><li>Run daily operations and train new staff.</li><li>Do inventory checks and keep records of stock and what needs ordering.</li><li>Work with ownership on sales growth and marketing.</li></ul></article>
+    <article class="job"><h3>Shift Lead, Pokeworks</h3><div class="meta">2022 to 2025</div>
+      <ul><li>Trained more than 15 new hires.</li><li>Troubleshot POS systems, payment terminals and network issues during service.</li><li>Delegated tasks across the team every shift.</li></ul></article>
+  </div>
+</div></section>
 
-        <article class="card">
-          <div class="card-top">
-            <span class="status done">Complete</span>
-            <span class="area">Identity &middot; Windows</span>
-          </div>
-          <h3>Active Directory Home Lab</h3>
-          <p>
-            An Active Directory domain (nistlab.local) on Windows Server 2022 with a domain-joined Windows 10 client,
-            Lab OUs, standard, admin and disabled test accounts, and group policies for passwords, lockout and auditing.
-            It became the core of my NIST assessment.
-          </p>
-          <ul class="tags">
-            <li>Windows Server 2022</li><li>Active Directory</li><li>Windows 10</li><li>Virtualization</li>
-          </ul>
-          <div class="links">
-            <a href="https://github.com/towsifpolok/home_lab_active_directory" target="_blank" rel="noopener">GitHub repo &rarr;</a>
-          </div>
-        </article>
+<style>
+.papers{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(24px,5vw,64px)}
+.papers li{border-top:4px solid var(--blue);padding-top:14px}
+.papers h3{font-size:18px;line-height:1.2}
+.papers p{margin:6px 0 0;color:var(--mut)}
+.papers small{display:block;margin-top:6px;font-size:14px;font-weight:600}
+@media(max-width:760px){.papers{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="research" style="background:var(--soft)"><div class="wrap">
+  <h2>Research and presentations</h2>
+  <p class="lede">Papers and talks from my coursework at GMU.</p>
+  <ul class="papers">
+    <li><h3>Risks of Augmented Reality Technology</h3><p>Group research paper on AR privacy, cybersecurity, and immersive rights across consumer, healthcare, and education use. I wrote the introduction and lead the cybersecurity analysis.</p><small>In progress, IT 304</small></li>
+    <li><h3>E-Government: What's in the News?</h3><p>Research paper on current developments in digital government.</p><small>Completed, IT in the Global Economy</small></li>
+    <li><h3>Next-Generation Access (NGA) Networks</h3><p>Group research paper on NGA connectivity and digital development.</p><small>In progress, group paper</small></li>
+    <li><h3>Choosing a Laptop for Cybersecurity Students: A Trade Study</h3><p>Compared four laptops against virtualization and security needs, drawing on NIST SP 800-125A and SP 800-53, with an annotated bibliography.</p><small>Completed, IT 342</small></li>
+    <li><h3>Transmission Control Protocol (TCP)</h3><p>Group paper on how TCP works and how it developed, using RFC 793, RFC 9293, and Kurose &amp; Ross.</p><small>Completed, IT 300</small></li>
+    <li><h3>Strategizing Project Management: Pegaso Peru</h3><p>Team case analysis paper and presentation.</p><small>Paper and slides, IT 343</small></li>
+    <li><h3>PM Tools Evaluation: Smartsheet vs. Asana</h3><p>Rebuilt an MS Project plan in two tools and compared how they handle it.</p><small>Individual, IT 343</small></li>
+    <li><h3>Cybersecurity Company Profile</h3><p>Group presentation. I covered the company's work environment and hybrid work model.</p><small>Group presentation</small></li>
+  </ul>
+</div></section>
 
-        <article class="card">
-          <div class="card-top">
-            <span class="status done">Complete</span>
-            <span class="area">Network Security</span>
-          </div>
-          <h3>pfSense Firewall Lab</h3>
-          <p>
-            A virtual network with pfSense as the firewall and router in front of Kali Linux and Windows VMs. I rebuilt
-            it from scratch, moved the admin page to HTTPS, and used it as the boundary I tested for SC-7 in my NIST
-            assessment.
-          </p>
-          <ul class="tags">
-            <li>pfSense</li><li>Kali Linux</li><li>Wireshark</li><li>Nmap</li>
-          </ul>
-          <div class="links">
-            <a href="nist-lab.html#findings">See it in the case study &rarr;</a>
-          </div>
-        </article>
+<style>
+.contact{background:var(--ink);color:var(--bg)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:end}
+.contact p{color:color-mix(in srgb,var(--bg) 75%,var(--ink));margin:14px 0 0}
+.contact .btn{border-color:var(--bg);color:var(--bg)}
+.contact .btn.solid{background:var(--bg);color:var(--ink)}
+.contact .btn:hover{background:color-mix(in srgb,var(--bg) 15%,var(--ink))}.contact .btn.solid:hover{background:color-mix(in srgb,var(--bg) 85%,var(--blue))}
+.mail{font-size:clamp(18px,2.4vw,24px);font-weight:600;overflow-wrap:anywhere}
+.foot{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;color:var(--mut);font-size:14px;padding:20px max(5vw,16px)}
+@media(max-width:760px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band contact" id="contact"><div class="wrap">
+  <div><h2>Hiring an intern for summer 2027?</h2>
+    <p>I'm based in Annandale, Virginia. I'm also open to entry-level IT, security and GRC roles. I'd be glad to walk you through any of these projects.</p>
+    <p class="mail">towsifpolok08@gmail.com</p></div>
+  <div class="cta" style="margin:0">
+    <button class="btn solid" id="copy" type="button">Copy email</button>
+    <a class="btn" href="mailto:towsifpolok08@gmail.com">Send email</a>
+    <a class="btn" href="https://www.linkedin.com/in/towsif-polok">LinkedIn</a>
+    <a class="btn" href="https://github.com/towsifpolok">GitHub</a>
+  </div>
+</div></section>
+<footer class="foot"><span>Towsif Polok, IT and cybersecurity student</span><span>George Mason University, Class of 2028</span></footer>
 
-        <article class="card">
-          <div class="card-top">
-            <span class="status building">In development</span>
-            <span class="area">Cloud &middot; SOC</span>
-          </div>
-          <h3>SentinelAI</h3>
-          <p>
-            An AI-powered security log analyzer, basically a simplified SIEM. It takes in logs, flags suspicious
-            activity, and uses Gemini to explain findings in plain language. Built in phases on Google Cloud.
-          </p>
-          <ul class="tags">
-            <li>Python</li><li>FastAPI</li><li>Google Cloud</li><li>Gemini</li>
-          </ul>
-          <div class="links">
-            <span class="soon">Repo coming soon</span>
-          </div>
-        </article>
+<script>
+{
+const LINES={sec:{n:'Security and GRC',c:'var(--red)',k:'S'},ai:{n:'AI and cloud',c:'var(--green)',k:'A'},auto:{n:'Automation',c:'var(--amber)',k:'M'},code:{n:'Software',c:'var(--blue)',k:'C'}};
+const GH='https://github.com/towsifpolok';
+const PROJECTS=[
+ {t:'NIST SP 800-53 lab assessment',l:'sec',s:'Complete',d:'Mapped my own home lab against NIST SP 800-53 controls: what is in place, what is missing, and what I would fix first. 13 controls tested across 8 families, with evidence for each one and a scored risk register.',tags:['NIST SP 800-53','CSF 2.0','Risk','GRC'],u:'nist-lab.html',a:'Read the case study'},
+ {t:'SentinelAI',l:'ai',s:'Building',d:'A simplified SIEM I am building in phases on Google Cloud. It takes in security logs and uses Gemini to flag and explain suspicious events. A sign-in app and a public read-only demo are planned.',tags:['Python','FastAPI','Google Cloud','Gemini'],a:'Repo coming soon'},
+ {t:'Active Directory home lab',l:'sec',s:'Complete',d:'A Windows Server 2022 domain controller (nistlab.local) and a domain-joined Windows 10 client, with Lab OUs, standard, admin and disabled test accounts, and group policies for passwords, lockout and auditing. It became the core of my NIST assessment.',tags:['Windows Server 2022','Active Directory','Group Policy','PowerShell'],u:'nist-lab.html#lab',a:'See it in the case study'},
+ {t:'pfSense firewall lab',l:'sec',s:'Complete',d:'A virtual network with a pfSense firewall in front of a Windows domain and a Kali attack box. I rebuilt it from scratch, moved the admin page to HTTPS, and use it for scanning and packet-capture labs.',tags:['pfSense','Kali Linux','Wireshark','Nmap'],u:'nist-lab.html#findings',a:'See it in the case study'},
+ {t:'Client Intake Automation',l:'auto',s:'Complete',d:'A low-code workflow that automates client intake across several Microsoft 365 apps, built and tested end to end. It logs form requests to Excel, routes urgent ones, confirms with the client and sends a weekday digest.',tags:['Power Automate','Microsoft Forms','Excel Online','Outlook'],u:GH+'/client-intake-automation',a:'View on GitHub'},
+ {t:'Meeting Prep Assistant',l:'ai',s:'Complete',d:'A Python prototype with Gemini built in, made to cut down the time it takes to prepare for a meeting. It turns client notes into one-page briefs and checks the figures against the source documents.',tags:['Python','Gemini API','scikit-learn','pytest'],u:GH+'/meeting-prep-assistant',a:'View on GitHub'},
+ {t:'AI research extension',l:'ai',s:'Building',d:'A Chrome extension that uses Claude to research topics and take care of repetitive browser tasks.',tags:['JavaScript','Chrome extension','Claude API'],a:'Not public yet'},
+ {t:'DreamCar dealership app',l:'code',s:'Complete',d:'A Java car dealership application, plus a set of weekly Java labs that led up to it.',tags:['Java','Object-oriented design'],u:GH+'/Java-Projects',a:'View on GitHub'},
+ {t:'Apex Auto website',l:'code',s:'Complete',d:'An 8-page multimedia website for Apex Auto, a fictional car brand I designed, with a 20-second animated commercial.',tags:['HTML','CSS','Dreamweaver','Adobe Animate'],u:'https://mason.gmu.edu/~tpolok/Apex_Site/',a:'Visit the live site'},
+ {t:'AI-assisted programming workshop',l:'code',s:'Complete',d:'We learned Linux commands with AI as an assistant, then built our own versions in Node.js.',tags:['Node.js','Linux','JavaScript'],u:GH+'/AIWorkshop',a:'View on GitHub'}
+];
+const SKILLS=[
+ {n:'Security',c:'var(--red)',i:['Wireshark','Nmap','Metasploit','Burp Suite','pfSense','NIST SP 800-53','NIST CSF 2.0','Risk registers','Log analysis','IDS/IPS','VPNs','Incident response basics']},
+ {n:'Systems and networking',c:'var(--blue)',i:['Windows Server 2022','Active Directory','Group Policy','PowerShell','Kali Linux','Windows 10/11','VirtualBox','TCP/IP','Subnetting','VLANs','OSPF and routing']},
+ {n:'Code and cloud',c:'var(--green)',i:['Python','FastAPI','Java','JavaScript','Node.js','HTML/CSS','Google Cloud','Gemini API','Claude API','Git and GitHub']},
+ {n:'Microsoft 365',c:'var(--amber)',i:['Power Automate','Excel','Copilot','Word','PowerPoint','Teams','Forms']},
+ {n:'Design and project tools',c:'var(--ink)',i:['Dreamweaver','Adobe Animate','Photoshop','Agile/Scrum','MS Project','Smartsheet','Asana']}
+];
+// Result for each of the 12 assessment areas: f effective, p partially effective, n not effective
+const AUDIT=[['AC-2','Accounts','p'],['AC-6','Least privilege','p'],['AC-7','Lockout','f'],['IA-5','Passwords','p'],['AU-2 / AU-6','Logging and review','p'],['CM-2','Baseline','p'],['CM-7','Least functionality','p'],['SC-7','Boundary','p'],['SI-2','Patching','n'],['SI-3','Malware','f'],['CP-9','Backup','p'],['RA-5','Scanning','p']];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const live=s=>s==='Complete';
+let line='all';
+const filters=document.getElementById('filters'),grid=document.getElementById('grid');
+function renderFilters(){
+  const opts=[['all','All lines',null],...Object.entries(LINES).map(([k,v])=>[k,v.n,v.c])];
+  filters.innerHTML=opts.map(([k,n,c])=>`<button type="button" data-k="${k}" aria-pressed="${line===k}">${c?`<i style="background:${c}"></i>`:''}${esc(n)}</button>`).join('');
+}
+function renderGrid(){
+  const list=PROJECTS.filter(p=>line==='all'||p.l===line);
+  grid.innerHTML=list.map((p,i)=>{const L=LINES[p.l],wide=list.length%2&&i===list.length-1;return `<article class="card${wide?' wide':''}">
+   <div class="ct"><span class="badge" style="background:${L.c}${p.l==='auto'?';color:#0e1116':''}" title="${esc(L.n)}">${L.k}</span><h3>${esc(p.t)}</h3>
+   <span class="st"><i style="background:${live(p.s)?'var(--green)':'var(--amber)'}"></i>${esc(p.s)}</span></div>
+   <p>${esc(p.d)}</p>
+   <div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
+   ${p.u?`<a class="go" href="${esc(p.u)}" aria-label="${esc(p.a)}: ${esc(p.t)}">${esc(p.a)}</a>`:`<span class="none">${esc(p.a)}</span>`}</article>`}).join('');
+}
+filters.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;line=b.dataset.k;renderFilters();renderGrid()});
+renderFilters();renderGrid();
+document.getElementById('skills').innerHTML=SKILLS.map(g=>`<div><h3><i style="background:${g.c}"></i>${esc(g.n)}</h3><ul>${g.i.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
 
-        <article class="card">
-          <div class="card-top">
-            <span class="status done">Completed</span>
-            <span class="area">Web &middot; Multimedia</span>
-          </div>
-          <h3>Apex Auto Sales Website</h3>
-          <p>
-            An 8-page website for a fictional car dealership, built in Dreamweaver and hosted on the GMU Mason server
-            over VPN and FTP. It meets accessibility and validation requirements. I also made a 20-second animated
-            commercial for the brand in Adobe Animate (HTML5 Canvas + JavaScript).
-          </p>
-          <ul class="tags">
-            <li>HTML/CSS</li><li>Dreamweaver</li><li>Adobe Animate</li><li>JavaScript</li>
-          </ul>
-          <div class="links">
-            <a href="https://mason.gmu.edu/~tpolok/Apex_Site/" target="_blank" rel="noopener">Live site &rarr;</a>
-          </div>
-        </article>
+const RES={f:['full','Effective','&#10003;'],p:['part','Partial',''],n:['none','Not effective','!']};
+document.getElementById('audit').innerHTML=AUDIT.map(([id,n,r])=>`<li class="${RES[r][0]}"><i aria-hidden="true">${RES[r][2]}</i><strong>${esc(id)}</strong><span>${esc(n)}: ${RES[r][1].toLowerCase()}</span></li>`).join('');
 
-        <article class="card">
-          <div class="card-top">
-            <span class="status done">Completed</span>
-            <span class="area">Programming</span>
-          </div>
-          <h3>AI-Assisted Programming Workshop</h3>
-          <p>
-            We learned Linux commands with AI as an assistant, then built our own versions in Node.js. AI helped us
-            work through edge cases and understand what each command does.
-          </p>
-          <ul class="tags">
-            <li>Node.js</li><li>Linux</li><li>JavaScript</li>
-          </ul>
-          <div class="links">
-            <a href="https://github.com/towsifpolok/AIWorkshop" target="_blank" rel="noopener">GitHub repo &rarr;</a>
-          </div>
-        </article>
+const copy=document.getElementById('copy');
+copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('towsifpolok08@gmail.com');copy.textContent='Copied'}catch(e){copy.textContent='Copy blocked, select the address above'}setTimeout(()=>copy.textContent='Copy email',2500)});
 
-      </div>
-    </section>
-
-    <!-- RESEARCH -->
-    <section id="research">
-      <div class="section-head">
-        <h2><span class="num">03</span> Research &amp; Presentations</h2>
-        <p>Papers and talks from my coursework at GMU.</p>
-      </div>
-
-      <ul class="papers">
-        <li>
-          <div class="paper-main">
-            <h3>Risks of Augmented Reality Technology</h3>
-            <p>Group research paper on AR privacy, cybersecurity, and immersive rights across consumer, healthcare, and education use. I wrote the introduction and lead the cybersecurity analysis.</p>
-          </div>
-          <div class="paper-meta"><span class="status building">In progress</span><span>IT 304</span></div>
-        </li>
-        <li>
-          <div class="paper-main">
-            <h3>E-Government: What's in the News?</h3>
-            <p>Research paper on current developments in digital government.</p>
-          </div>
-          <div class="paper-meta"><span class="status building">In progress</span><span>IT in the Global Economy</span></div>
-        </li>
-        <li>
-          <div class="paper-main">
-            <h3>Next-Generation Access (NGA) Networks</h3>
-            <p>Group research paper on NGA connectivity and digital development.</p>
-          </div>
-          <div class="paper-meta"><span class="status building">In progress</span><span>Group paper</span></div>
-        </li>
-        <li>
-          <div class="paper-main">
-            <h3>Choosing a Laptop for Cybersecurity Students: A Trade Study</h3>
-            <p>Compared four laptops against virtualization and security needs, drawing on NIST SP 800-125A and SP 800-53, with an annotated bibliography.</p>
-          </div>
-          <div class="paper-meta"><span class="status done">Completed</span><span>IT 342</span></div>
-        </li>
-        <li>
-          <div class="paper-main">
-            <h3>Transmission Control Protocol (TCP)</h3>
-            <p>Group paper on how TCP works and how it developed, using RFC 793, RFC 9293, and Kurose &amp; Ross.</p>
-          </div>
-          <div class="paper-meta"><span class="status done">Completed</span><span>IT 300</span></div>
-        </li>
-        <li>
-          <div class="paper-main">
-            <h3>Strategizing Project Management: Pegaso Peru</h3>
-            <p>Team case analysis paper and presentation.</p>
-          </div>
-          <div class="paper-meta"><span class="status">Paper + slides</span><span>IT 343</span></div>
-        </li>
-        <li>
-          <div class="paper-main">
-            <h3>PM Tools Evaluation: Smartsheet vs. Asana</h3>
-            <p>Rebuilt an MS Project plan in two tools and compared how they handle it.</p>
-          </div>
-          <div class="paper-meta"><span class="status">Individual</span><span>IT 343</span></div>
-        </li>
-        <li>
-          <div class="paper-main">
-            <h3>Cybersecurity Company Profile</h3>
-            <p>Group presentation. I covered the company's work environment and hybrid work model.</p>
-          </div>
-          <div class="paper-meta"><span class="status">Presentation</span><span>Group</span></div>
-        </li>
-      </ul>
-    </section>
-
-    <!-- SKILLS -->
-    <section id="skills">
-      <div class="section-head">
-        <h2><span class="num">04</span> Skills &amp; Tools</h2>
-      </div>
-      <div class="skills">
-        <div class="skill-group">
-          <h3>Networking</h3>
-          <p>TCP/IP, subnetting, switching, routing, Ethernet, WLAN, ports &amp; protocols, pfSense</p>
-        </div>
-        <div class="skill-group">
-          <h3>Security</h3>
-          <p>Wireshark, Nmap, Metasploit, Burp Suite, Kali Linux, IDS/IPS, VPNs, incident response basics</p>
-        </div>
-        <div class="skill-group">
-          <h3>Systems</h3>
-          <p>Windows Server, Active Directory, Windows 10/11, Linux, virtualization</p>
-        </div>
-        <div class="skill-group">
-          <h3>Development &amp; Cloud</h3>
-          <p>JavaScript, Node.js, Python, FastAPI, Java, Google Cloud, Gemini API</p>
-        </div>
-        <div class="skill-group">
-          <h3>Web &amp; Multimedia</h3>
-          <p>HTML/CSS, Dreamweaver, Adobe Animate, Photoshop</p>
-        </div>
-        <div class="skill-group">
-          <h3>Project Management</h3>
-          <p>Agile/Scrum, MS Project, Smartsheet, Asana</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contact" class="contact">
-      <h2><span class="num">05</span> Get in touch</h2>
-      <p>Open to internships and entry-level IT, security and GRC roles. Email me at towsifpolok08@gmail.com or reach me below.</p>
-      <div class="contact-links">
-        <a class="btn" href="https://www.linkedin.com/in/towsif-polok" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn" href="https://github.com/towsifpolok" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
-      </div>
-    </section>
-
-  </main>
-
-  <footer>
-    <p>&copy; 2026 Towsif Polok &middot; Hosted on GitHub Pages</p>
-  </footer>
-
+// Lab map
+const N={
+ inet:{n:'Internet',s:'WAN',w:[.05,.5,'bs'],m:[.5,.05,'r']},
+ pf:{n:'pfSense',s:'Firewall',w:[.25,.5,'b'],m:[.5,.2,'r'],big:1},
+ sw:{n:'labnet',s:'Internal network',w:[.44,.5,'be'],m:[.5,.38,'ru']},
+ dc:{n:'DC01',s:'Windows Server 2022, AD',w:[.66,.2,'a'],m:[.18,.62,'b'],ms:'AD server'},
+ w10:{n:'WIN10',s:'Domain client',w:[.66,.5,'b'],m:[.5,.62,'r'],ms:'Client'},
+ kali:{n:'Kali Linux',s:'Attack box',w:[.66,.8,'b'],m:[.82,.62,'b']},
+ sai:{n:'SentinelAI',s:'In development',ms:'In development',w:[.92,.5,'be'],m:[.5,.9,'r'],big:1}
+};
+const E=[['inet','pf','blue'],['pf','sw','blue',0,2],['sw','dc','blue','f'],['sw','w10','blue'],['sw','kali','red','f',1],['w10','sai','green','l'],['dc','sai','green','l',0,1]];
+const map=document.getElementById('map'),svg=map.querySelector('svg');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function route(a,b,mode,vert){
+  const m=vert?1:0,c=vert?0:1,dm=b[m]-a[m],dc=b[c]-a[c];
+  if(!dc||Math.abs(dm)<Math.abs(dc))return `M${a[0]} ${a[1]}L${b[0]} ${b[1]}`;
+  const k=Math.sign(dm)*Math.abs(dc),p=[0,0];
+  if(mode==='f'){p[m]=a[m]+k;p[c]=b[c]}else{p[m]=b[m]-k;p[c]=a[c]}
+  return `M${a[0]} ${a[1]}L${p[0]} ${p[1]}L${b[0]} ${b[1]}`;
+}
+function label(x,y,pos,name,sub){
+  let ax='middle',nx=x,ny=y+30;
+  if(pos==='bs'){ax='start';nx=x-10}
+  if(pos==='be'){ax='end';nx=x+10}
+  if(pos==='a'){ny=y-32}
+  if(pos==='r'){ax='start';nx=x+20;ny=y-2}
+  if(pos==='ru'){ax='start';nx=x+20;ny=y-14}
+  return `<text x="${nx}" y="${ny}" text-anchor="${ax}" font-size="15" font-weight="800" fill="var(--ink)">${esc(name)}</text><text x="${nx}" y="${ny+17}" text-anchor="${ax}" font-size="13" fill="var(--mut)">${esc(sub)}</text>`;
+}
+function draw(){
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+  const vert=W<520,P={};
+  for(const k in N){const v=vert?N[k].m:N[k].w;P[k]=[Math.round(v[0]*W),Math.round(v[1]*H),v[2]]}
+  let out='';
+  if(!vert){const x=.17*W,y=.05*H,w=.61*W,h=.9*H;
+    out+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="none" stroke="var(--amber)" stroke-width="2.5" stroke-dasharray="8 7"/><text x="${x+14}" y="${y+24}" font-size="13" font-weight="600" fill="var(--ink)">NIST SP 800-53 assessment scope</text>`}
+  const paths=[];
+  for(const [a,b,col,mode,anim,wideOnly] of E){
+    if(wideOnly&&vert)continue;
+    const d=route(P[a],P[b],mode,vert);paths.push([d,col,anim]);
+    out+=`<path d="${d}" fill="none" stroke="var(--${col})" stroke-width="9" ${col==='green'?'stroke-dasharray="14 9"':'stroke-linecap="round"'} stroke-linejoin="round"/>`;
+  }
+  if(!still)for(const [d,col,anim] of paths){if(!anim)continue;
+    const rev=col==='red';
+    out+=`<circle r="5" fill="var(--bg)" stroke="var(--${col})" stroke-width="3"><animateMotion dur="${rev?2.6:3.2}s" begin="${anim*.7}s" repeatCount="indefinite" path="${d}" ${rev?'keyPoints="1;0" keyTimes="0;1" calcMode="linear"':''}/></circle>`}
+  for(const k in N){const [x,y,pos]=P[k],r=N[k].big?12:9;
+    out+=`<circle cx="${x}" cy="${y}" r="${r}" fill="var(--bg)" stroke="var(--ink)" stroke-width="4"/>`;
+    out+=label(x,y,pos,N[k].n,vert&&N[k].ms?N[k].ms:N[k].s)}
+  svg.innerHTML=out;
+}
+const ro=new ResizeObserver(draw);ro.observe(map);
+}
+</script>
 </body>
 </html>
