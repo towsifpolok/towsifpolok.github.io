@@ -270,6 +270,7 @@ h2{font-size:clamp(30px,4vw,44px)}
 .contact .btn{border-color:var(--bg);color:var(--bg)}
 .contact .btn.solid{background:var(--bg);color:var(--ink)}
 .contact .btn:hover{background:color-mix(in srgb,var(--bg) 15%,var(--ink))}.contact .btn.solid:hover{background:color-mix(in srgb,var(--bg) 85%,var(--blue))}
+.contact .note{flex-basis:100%;margin:2px 0 0;min-height:3.1em;color:var(--bg)}
 .mail{font-size:clamp(18px,2.4vw,24px);font-weight:600;overflow-wrap:anywhere}
 .foot{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;color:var(--mut);font-size:14px;padding:20px max(5vw,16px)}
 @media(max-width:760px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
@@ -280,9 +281,10 @@ h2{font-size:clamp(30px,4vw,44px)}
     <p class="mail">towsifpolok08@gmail.com</p></div>
   <div class="cta" style="margin:0">
     <button class="btn solid" id="copy" type="button">Copy email</button>
-    <a class="btn" href="mailto:towsifpolok08@gmail.com">Send email</a>
+    <a class="btn" id="send" href="mailto:towsifpolok08@gmail.com">Send email</a>
     <a class="btn" href="https://www.linkedin.com/in/towsif-polok">LinkedIn</a>
     <a class="btn" href="https://github.com/towsifpolok">GitHub</a>
+    <p class="note" id="note" role="status"></p>
   </div>
 </div></section>
 <footer class="foot"><span>Towsif Polok, IT and cybersecurity student</span><span>George Mason University, Class of 2028</span></footer>
@@ -338,6 +340,11 @@ document.getElementById('audit').innerHTML=AUDIT.map(([id,n,r])=>`<li class="${R
 
 const copy=document.getElementById('copy');
 copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('towsifpolok08@gmail.com');copy.textContent='Copied'}catch(e){copy.textContent='Copy blocked, select the address above'}setTimeout(()=>copy.textContent='Copy email',2500)});
+
+// A mail link does nothing visible without a mail app, so also copy the address and say so
+document.getElementById('send').addEventListener('click',async()=>{const note=document.getElementById('note');note.textContent='';
+  try{await navigator.clipboard.writeText('towsifpolok08@gmail.com');note.textContent="Email address copied. If your mail app didn't open, paste it into a new email."}
+  catch(e){note.textContent="If your mail app didn't open, write to towsifpolok08@gmail.com."}});
 
 // Lab map
 const N={
