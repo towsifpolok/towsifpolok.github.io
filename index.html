@@ -79,11 +79,11 @@ h2{font-size:clamp(30px,4vw,44px)}
     <a class="btn" href="#contact">Email</a>
   </div>
   <div class="mapbox">
-    <div class="fig" id="map" role="img" aria-label="Home lab network: Internet to a pfSense firewall to an internal network, which connects a Windows Server 2022 domain controller, a Windows 10 client and a Kali Linux attack box. All of it was inside my NIST SP 800-53 assessment. A dashed line shows the planned log feed to SentinelAI on Google Cloud."><svg></svg></div>
+    <div class="fig" id="map" role="img" aria-label="Home lab network: Internet to a pfSense firewall to an internal network, which connects a Windows Server 2022 domain controller, a Windows 10 client and a Kali Linux attack box. All of it was inside my NIST SP 800-53 assessment. A dashed line shows the planned log feed to PaharaAI on Google Cloud."><svg></svg></div>
     <div class="cap">
       <span><b style="background:var(--blue)"></b>Lab network</span>
       <span><b style="background:var(--red)"></b>Scans and tests from Kali</span>
-      <span><b style="background:repeating-linear-gradient(90deg,var(--green) 0 6px,transparent 6px 10px)"></b>Logs to SentinelAI (planned)</span>
+      <span><b style="background:repeating-linear-gradient(90deg,var(--green) 0 6px,transparent 6px 10px)"></b>Logs to PaharaAI (planned)</span>
       <span><b style="background:var(--amber)"></b>NIST SP 800-53 assessment scope</span>
     </div>
   </div>
@@ -296,7 +296,7 @@ const LINES={sec:{n:'Security and GRC',c:'var(--red)',k:'S'},ai:{n:'AI and cloud
 const GH='https://github.com/towsifpolok';
 const PROJECTS=[
  {t:'NIST SP 800-53 lab assessment',l:'sec',s:'Complete',d:'Mapped my own home lab against NIST SP 800-53 controls: what is in place, what is missing, and what I would fix first. 13 controls tested across 8 families, with evidence for each one and a scored risk register.',tags:['NIST SP 800-53','CSF 2.0','Risk','GRC'],u:'nist-lab.html',a:'Read the case study'},
- {t:'SentinelAI',l:'ai',s:'Building',d:'A simplified SIEM I am building in phases on Google Cloud. It takes in security logs and uses Gemini to flag and explain suspicious events. A sign-in app and a public read-only demo are planned.',tags:['Python','FastAPI','Google Cloud','Gemini'],a:'Repo coming soon'},
+ {t:'PaharaAI',l:'ai',s:'Building',d:'A simplified SIEM I am building in phases on Google Cloud. It takes in security logs and uses Gemini to flag and explain suspicious events. A sign-in app and a public read-only demo are planned.',tags:['Python','FastAPI','Google Cloud','Gemini'],a:'Repo coming soon'},
  {t:'Active Directory home lab',l:'sec',s:'Complete',d:'A Windows Server 2022 domain controller (nistlab.local) and a domain-joined Windows 10 client, with Lab OUs, standard, admin and disabled test accounts, and group policies for passwords, lockout and auditing. It became the core of my NIST assessment.',tags:['Windows Server 2022','Active Directory','Group Policy','PowerShell'],u:'nist-lab.html#lab',a:'See it in the case study'},
  {t:'pfSense firewall lab',l:'sec',s:'Complete',d:'A virtual network with a pfSense firewall in front of a Windows domain and a Kali attack box. I rebuilt it from scratch, moved the admin page to HTTPS, and use it for scanning and packet-capture labs.',tags:['pfSense','Kali Linux','Wireshark','Nmap'],u:'nist-lab.html#findings',a:'See it in the case study'},
  {t:'Client Intake Automation',l:'auto',s:'Complete',d:'A low-code workflow that automates client intake across several Microsoft 365 apps, built and tested end to end. It logs form requests to Excel, routes urgent ones, confirms with the client and sends a weekday digest.',tags:['Power Automate','Microsoft Forms','Excel Online','Outlook'],u:GH+'/client-intake-automation',a:'View on GitHub'},
@@ -355,7 +355,7 @@ const N={
  dc:{n:'DC01',s:'Windows Server 2022, AD',w:[.66,.2,'a'],m:[.18,.62,'b'],ms:'AD server'},
  w10:{n:'WIN10',s:'Domain client',w:[.66,.5,'b'],m:[.5,.62,'r'],ms:'Client'},
  kali:{n:'Kali Linux',s:'Attack box',w:[.66,.8,'b'],m:[.82,.62,'b']},
- sai:{n:'SentinelAI',s:'In development',ms:'In development',w:[.92,.5,'be'],m:[.5,.9,'r'],big:1}
+ sai:{n:'PaharaAI',s:'In development',ms:'In development',w:[.92,.5,'be'],m:[.5,.9,'r'],big:1}
 };
 const E=[['inet','pf','blue'],['pf','sw','blue',0,2],['sw','dc','blue','f'],['sw','w10','blue'],['sw','kali','red','f',1],['w10','sai','green','l'],['dc','sai','green','l',0,1]];
 const map=document.getElementById('map'),svg=map.querySelector('svg');
